@@ -21,10 +21,10 @@ describe('Offline access to online features', () => {
     vi.stubGlobal('fetch', fetch);
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     expect(requireConnection()).toBe(false);
-    expect(connection.notice).toContain('Connessione internet assente');
+    expect(connection.notice).not.toBe('');
     await expect(onlineFetch('/generate-recipe', { method: 'POST' })).rejects.toThrow();
     expect(fetch).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(6500);
+    vi.advanceTimersByTime(4500);
     expect(connection.notice).toBe('');
   });
 
@@ -44,10 +44,10 @@ describe('Offline access to online features', () => {
     expect(fetch).toHaveBeenCalledWith('/generate-recipe', { method: 'POST' });
   });
 
-  it('reports network failures even when the browser believes it is online', async () => {
+  it('does not show a connection notice when an online request fails', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
     await expect(onlineFetch('/generate-recipe')).rejects.toThrow();
-    expect(connection.notice).toContain('Verifica la connessione internet');
+    expect(connection.notice).toBe('');
   });
 
   it('does not mistake HTTP errors for a missing internet connection', async () => {

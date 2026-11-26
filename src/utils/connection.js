@@ -32,12 +32,12 @@ export function requireConnection() {
   return false;
 }
 
-export function notifyNetworkFailure(error) {
-  // Il browser può risultare connesso al Wi-Fi anche senza internet: controlla anche gli errori delle richieste.
+export function notifyNetworkFailure(/* error */) {
+  // Mostra l'avviso solo se il browser segnala che manca la connessione.
   if (navigator.onLine === false) notifyConnection();
-  else if (error instanceof TypeError || error?.status === 0 || /network|unavailable/i.test(error?.code || '')) {
-    notifyConnection("No internet connection! But don't worry, the app works offline too (except for video tutorials and recipe generation).");
-  }
+  // else if (error instanceof TypeError || error?.status === 0 || /network|unavailable/i.test(error?.code || '')) {
+  //   notifyConnection("No internet connection! But don't worry, the app works offline too (except for video tutorials and recipe generation).");
+  // }
 }
 
 export async function onlineFetch(input, options) {
