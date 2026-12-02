@@ -32,18 +32,13 @@ export default {
 		<!-- <ConfirmPurchaseBtn v-if="settings.customSettings" /> -->
 
 		<!-- PULSANTE ELIMINA SOLO I SELEZIONATI -->
-		<button
-			v-if="todosStore.canDeleteMultipleTodo"
-			id="trash"
-			class="opacity-90 text-danger border-danger rounded multiple-delete p-2 left-3"
-			:class="{
+		<button v-if="todosStore.canDeleteMultipleTodo" id="trash"
+			class="opacity-90 text-danger border-danger rounded multiple-delete p-2 left-3" :class="{
 				// 'left-3': !settings.customSettings,
 				// 'left-18': settings.customSettings,
 				christmas: isChristmas.christmasTheme,
 				'elegant-btn': theme.elegantTheme,
-			}"
-			@click="todosStore.openModalForDeleteSelectedTodos('multiple')"
-		>
+			}" @click="todosStore.openModalForDeleteSelectedTodos('multiple')">
 			<img class="trash" src="@/img/icons/trash-red.webp" alt="delete" />
 		</button>
 
@@ -54,15 +49,11 @@ export default {
 		<DeselectAll :important-todo="true" :multiple-delete="false" />
 
 		<!-- PULSANTE NASCONDI I SELEZIONATI -->
-		<button
-			v-if="todosStore.canDeleteMultipleTodo"
-			class="opacity-80 text-danger border-danger rounded multiple-delete right p-2"
-			:class="{
+		<button v-if="todosStore.canDeleteMultipleTodo"
+			class="opacity-80 text-danger border-danger rounded multiple-delete right p-2" :class="{
 				christmas: isChristmas.christmasTheme,
 				'elegant-btn': theme.elegantTheme,
-			}"
-			@click="todosStore.toggleSelectedTodosForDelete()"
-		>
+			}" @click="todosStore.toggleSelectedTodosForDelete()">
 			<img v-if="todosStore.isVisible" class="eye" src="@/img/icons/eye-open.webp" alt="visible" />
 			<img v-if="!todosStore.isVisible" class="eye" src="@/img/icons/eye-close.webp" alt="hidden" />
 		</button>
@@ -77,14 +68,16 @@ export default {
 	align-items: center;
 	justify-content: space-evenly;
 	gap: 25px;
-	z-index: 150;
+	z-index: 250;
 }
+
 .multiple-delete {
 	-webkit-box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.8);
 	-moz-box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.8);
 	box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.8);
 	z-index: 150;
 }
+
 .trash {
 	width: 25px;
 	height: 25px;
@@ -93,9 +86,11 @@ export default {
 .left-3 {
 	left: 3%;
 }
+
 .left-18 {
 	left: 18%;
 }
+
 .right {
 	right: 3%;
 }
