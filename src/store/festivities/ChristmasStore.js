@@ -1,5 +1,9 @@
-import { defineStore } from 'pinia';
-import { useCategoriesStore } from '@/store/CategoriesStore';
+import {
+    defineStore
+} from 'pinia';
+import {
+    useCategoriesStore
+} from '@/store/CategoriesStore';
 
 export const useChristmasStore = defineStore('christmas', {
     state: () => ({
@@ -20,7 +24,9 @@ export const useChristmasStore = defineStore('christmas', {
             }
         },
         addChristmasCategory() {
-            this.categoriesStore.setAllActiveCategory();
+            this.categoriesStore.categories.forEach(cat => {
+                cat.active = true;
+            });
         }
     },
 });

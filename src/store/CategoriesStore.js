@@ -1,36 +1,125 @@
-import { defineStore } from 'pinia';
-import { useTodoStore } from '@/store/TodoStore';
-import { useLanguageStore } from '@/store/LanguageStore';
+import {
+    defineStore
+} from 'pinia';
+import {
+    useTodoStore
+} from '@/store/TodoStore';
+import {
+    useLanguageStore
+} from '@/store/LanguageStore';
 
-const CATEGORIES_BASE_CONFIG = [
-    { emoji: String.fromCodePoint(0x1f966), active: true }, // vegetali
-    { emoji: String.fromCodePoint(0x1f969), active: true }, // carne
-    { emoji: String.fromCodePoint(0x1f99e), active: true }, // pesce
-    { emoji: String.fromCodePoint(0x1f353), active: true }, // frutta
-    { emoji: String.fromCodePoint(0x1f382), active: true }, // dolci
-    { emoji: String.fromCodePoint(0x1f95b), active: true }, // latticini
-    { emoji: String.fromCodePoint(0x1f35e), active: true }, // farinacei
-    { emoji: String.fromCodePoint(0x1f37a), active: true }, // bevande
-    { emoji: String.fromCodePoint(0x2744), active: true }, // surgelati
-    { emoji: String.fromCodePoint(0x1f9c2), active: true }, // spezie
-    { emoji: String.fromCodePoint(0x1f9fb), active: true }, // igiene
-    { emoji: String.fromCodePoint(0x1f48a), active: true }, // farmaci
-    { emoji: String.fromCodePoint(0x1f4da), active: true }, // cancelleria
-    { emoji: String.fromCodePoint(0x1f476), active: true }, // bimbi
-    { emoji: String.fromCodePoint(0x1f4a1), active: true }, // elettronica
-    { emoji: String.fromCodePoint(0x1f439), active: true }, // animali
-    { emoji: String.fromCodePoint(0x1f6E0), active: true }, // attrezzi 
-    { emoji: String.fromCodePoint(0x1f457), active: true }, // vestiti
-    { emoji: String.fromCodePoint(0x1f579), active: true }, // giocattoli
-    { emoji: String.fromCodePoint(0x1fA91), active: true }, // arredamento
-    { emoji: String.fromCodePoint(0x1f37d), active: true }, // casalinghi
-    { emoji: String.fromCodePoint(0x1fab4), active: true }, // giardinaggio
-    { emoji: String.fromCodePoint(0x1f310), active: true }, // web
-    { emoji: String.fromCodePoint(0x26BD), active: true }, // sport
-    { emoji: String.fromCodePoint(0x1F484), active: true }, // estetica
-    { emoji: String.fromCodePoint(0x1F37F), active: true }, // snacks
-    { emoji: String.fromCodePoint(0x1f4b8), active: true }, // altro
-    { emoji: String.fromCodePoint(0x1f385), active: false }, // regali di natale
+const CATEGORIES_BASE_CONFIG = [{
+        emoji: String.fromCodePoint(0x1f966),
+        active: true
+    }, // vegetali
+    {
+        emoji: String.fromCodePoint(0x1f969),
+        active: true
+    }, // carne
+    {
+        emoji: String.fromCodePoint(0x1f99e),
+        active: true
+    }, // pesce
+    {
+        emoji: String.fromCodePoint(0x1f353),
+        active: true
+    }, // frutta
+    {
+        emoji: String.fromCodePoint(0x1f382),
+        active: true
+    }, // dolci
+    {
+        emoji: String.fromCodePoint(0x1f95b),
+        active: true
+    }, // latticini
+    {
+        emoji: String.fromCodePoint(0x1f35e),
+        active: true
+    }, // farinacei
+    {
+        emoji: String.fromCodePoint(0x1f37a),
+        active: true
+    }, // bevande
+    {
+        emoji: String.fromCodePoint(0x2744),
+        active: true
+    }, // surgelati
+    {
+        emoji: String.fromCodePoint(0x1f9c2),
+        active: true
+    }, // spezie
+    {
+        emoji: String.fromCodePoint(0x1f9fb),
+        active: true
+    }, // igiene
+    {
+        emoji: String.fromCodePoint(0x1f48a),
+        active: true
+    }, // farmaci
+    {
+        emoji: String.fromCodePoint(0x1f4da),
+        active: true
+    }, // cancelleria
+    {
+        emoji: String.fromCodePoint(0x1f476),
+        active: true
+    }, // bimbi
+    {
+        emoji: String.fromCodePoint(0x1f4a1),
+        active: true
+    }, // elettronica
+    {
+        emoji: String.fromCodePoint(0x1f439),
+        active: true
+    }, // animali
+    {
+        emoji: String.fromCodePoint(0x1f6E0),
+        active: true
+    }, // attrezzi 
+    {
+        emoji: String.fromCodePoint(0x1f457),
+        active: true
+    }, // vestiti
+    {
+        emoji: String.fromCodePoint(0x1f579),
+        active: true
+    }, // giocattoli
+    {
+        emoji: String.fromCodePoint(0x1fA91),
+        active: true
+    }, // arredamento
+    {
+        emoji: String.fromCodePoint(0x1f37d),
+        active: true
+    }, // casalinghi
+    {
+        emoji: String.fromCodePoint(0x1fab4),
+        active: true
+    }, // giardinaggio
+    {
+        emoji: String.fromCodePoint(0x1f310),
+        active: true
+    }, // web
+    {
+        emoji: String.fromCodePoint(0x26BD),
+        active: true
+    }, // sport
+    {
+        emoji: String.fromCodePoint(0x1F484),
+        active: true
+    }, // estetica
+    {
+        emoji: String.fromCodePoint(0x1F37F),
+        active: true
+    }, // snacks
+    {
+        emoji: String.fromCodePoint(0x1f4b8),
+        active: true
+    }, // altro
+    {
+        emoji: String.fromCodePoint(0x1f385),
+        active: false
+    }, // regali di natale
 ];
 
 const CATEGORIES_NAMES = {
@@ -113,9 +202,6 @@ export const useCategoriesStore = defineStore('Categories', {
         },
         sortCategories() {
             this.categories.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
-        },
-        setAllActiveCategory() {
-            CATEGORIES_BASE_CONFIG.forEach(cat => { cat.active = true; });
         },
         resetSelectedCat() {
             this.categories.filter(c => c.selectedCat).forEach(c => c.selectedCat = false);

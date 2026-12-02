@@ -1,7 +1,18 @@
 // tests/unit/stores/ChristmasStore.spec.js
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { setActivePinia, createPinia } from 'pinia';
-import { useChristmasStore } from '@/store/festivities/ChristmasStore';
+import {
+    describe,
+    it,
+    expect,
+    beforeEach,
+    vi
+} from 'vitest';
+import {
+    setActivePinia,
+    createPinia
+} from 'pinia';
+import {
+    useChristmasStore
+} from '@/store/festivities/ChristmasStore';
 
 describe('ChristmasStore', () => {
     beforeEach(() => {
@@ -64,10 +75,9 @@ describe('ChristmasStore', () => {
     describe('addChristmasCategory', () => {
         it('should activate all categories', () => {
             const store = useChristmasStore();
-
+            // TOFIX: verificare se tutte le categorie sono attive dopo l'invocazione di addChristmasCategory
             store.addChristmasCategory();
 
-            // Verify setAllActiveCategory was called via categoriesStore
             const categoriesStore = store.categoriesStore;
             expect(categoriesStore).toBeDefined();
         });

@@ -1,8 +1,20 @@
 // tests/unit/stores/CategoriesStore.spec.js
-import { describe, it, expect, beforeEach } from "vitest";
-import { setActivePinia, createPinia } from "pinia";
-import { useCategoriesStore } from "@/store/CategoriesStore";
-import { useLanguageStore } from "@/store/LanguageStore";
+import {
+	describe,
+	it,
+	expect,
+	beforeEach
+} from "vitest";
+import {
+	setActivePinia,
+	createPinia
+} from "pinia";
+import {
+	useCategoriesStore
+} from "@/store/CategoriesStore";
+import {
+	useLanguageStore
+} from "@/store/LanguageStore";
 
 describe("CategoriesStore", () => {
 	beforeEach(() => {
@@ -160,10 +172,21 @@ describe("CategoriesStore", () => {
 	describe("sortCategories", () => {
 		it("should sort categories alphabetically by name", () => {
 			const store = useCategoriesStore();
-			store.categories = [
-				{ name: "zebra", emojy: "🦓", active: true },
-				{ name: "apple", emojy: "🍎", active: true },
-				{ name: "monkey", emojy: "🐵", active: true },
+			store.categories = [{
+					name: "zebra",
+					emojy: "🦓",
+					active: true
+				},
+				{
+					name: "apple",
+					emojy: "🍎",
+					active: true
+				},
+				{
+					name: "monkey",
+					emojy: "🐵",
+					active: true
+				},
 			];
 
 			store.sortCategories();
@@ -175,9 +198,16 @@ describe("CategoriesStore", () => {
 
 		it("should be case-insensitive", () => {
 			const store = useCategoriesStore();
-			store.categories = [
-				{ name: "Zebra", emojy: "🦓", active: true },
-				{ name: "apple", emojy: "🍎", active: true },
+			store.categories = [{
+					name: "Zebra",
+					emojy: "🦓",
+					active: true
+				},
+				{
+					name: "apple",
+					emojy: "🍎",
+					active: true
+				},
 			];
 
 			store.sortCategories();
@@ -188,9 +218,16 @@ describe("CategoriesStore", () => {
 
 		it("should maintain category structure after sorting", () => {
 			const store = useCategoriesStore();
-			store.categories = [
-				{ name: "zebra", emojy: "🦓", active: true },
-				{ name: "apple", emojy: "🍎", active: false },
+			store.categories = [{
+					name: "zebra",
+					emojy: "🦓",
+					active: true
+				},
+				{
+					name: "apple",
+					emojy: "🍎",
+					active: false
+				},
 			];
 
 			store.sortCategories();
@@ -199,32 +236,6 @@ describe("CategoriesStore", () => {
 				expect(cat.emojy).toBeDefined();
 				expect(cat.active !== undefined).toBe(true);
 			});
-		});
-	});
-
-	describe("setAllActiveCategory", () => {
-		it("should enable all categories when initialized after activation", () => {
-			const store = useCategoriesStore();
-
-			store.setAllActiveCategory();
-			store.initializeCategories();
-
-			const allCategories = [...store.engCategories, ...store.itaCategories, ...store.spanCategories];
-			allCategories.forEach((cat) => {
-				expect(cat.active).toBe(true);
-			});
-		});
-
-		it("should activate categories for all languages", () => {
-			const store = useCategoriesStore();
-
-			store.initializeCategories();
-			store.setAllActiveCategory();
-			store.initializeCategories();
-
-			expect(store.engCategories.every((c) => c.active)).toBe(true);
-			expect(store.itaCategories.every((c) => c.active)).toBe(true);
-			expect(store.spanCategories.every((c) => c.active)).toBe(true);
 		});
 	});
 });
