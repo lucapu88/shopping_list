@@ -230,6 +230,7 @@ async function saveSelected() {
 	const exists = existing.some((p) => p.name === imageName.value);
 
 	if (exists) {
+		saving.value = false;
 		showAlert.value = true;
 		return;
 	}
@@ -298,7 +299,7 @@ onUnmounted(() => {
 			<BackgroundImg :addHeight="addCard" />
 
 			<header :class="{ 'text-dark': theme.winterTheme }">
-				<h3 :class="{ 'bg-light': theme.lemonTheme, 'christmas-color': isChristmas.christmasTheme }">{{
+				<h3 :class="{ 'bg-light': theme.lemonTheme, 'christmas-title-color': isChristmas.christmasTheme }">{{
 					languages.loyalityCards.title }}</h3>
 				<p class="close-btn" :class="{
 					light: theme.lightTheme,
@@ -314,7 +315,7 @@ onUnmounted(() => {
 					jeans: theme.jeansTheme,
 				}" @click="secondTodos.loyaltyCardsVisible = false">
 					<span
-						:class="{ 'bg-light boldi-cipollino p-1': theme.lemonTheme, 'christmas-color': isChristmas.christmasTheme }">
+						:class="{ 'bg-light boldi-cipollino p-1': theme.lemonTheme, 'christmas-text-color': isChristmas.christmasTheme }">
 						{{ languages.close }}
 					</span>
 				</p>
@@ -414,8 +415,14 @@ onUnmounted(() => {
 	margin: 0 auto;
 }
 
-.christmas-color {
+.christmas-title-color {
 	color: #ffffff;
+	font-size: 1.875rem;
+	background-color: transparent !important;
+}
+
+.christmas-text-color {
+	color: #8b0000;
 	background-color: transparent !important;
 	/* per sovrascrivere il tema lemon */
 }
